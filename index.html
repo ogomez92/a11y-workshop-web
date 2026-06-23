@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  The app shell is held to the same standard the demos teach:
+    • lang on <html> (WCAG 3.1.1)            • a skip link as the first focusable element (2.4.1)
+    • a single set of landmarks (banner / main / contentinfo)
+    • a polite live region the router uses to announce page changes (4.1.3)
+  The router (js/main.js) fills #main and keeps the <title> in sync (2.4.2).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Web Accessibility Workshop</title>
+    <meta
+      name="description"
+      content="A hands-on workshop app: every common web component shown three ways — an inaccessible version, an accessible version, and an explanation of why and how to fix it."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- First focusable element: lets keyboard users jump the masthead. -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="masthead">
+      <div class="masthead__inner">
+        <a class="brand" href="#/">
+          <span class="brand__mark" aria-hidden="true">♿</span>
+          <span class="brand__name">A11y Workshop <span class="brand__sub">· Web</span></span>
+        </a>
+        <p class="masthead__tag">Accessible vs inaccessible, side by side</p>
+      </div>
+    </header>
+
+    <!-- The router renders each screen here. tabindex=-1 lets the skip link
+         land focus on the region itself if a page has no heading yet. -->
+    <main id="main" class="main" tabindex="-1">
+      <!-- Filled by js/main.js -->
+    </main>
+
+    <footer class="contentinfo">
+      <p>
+        Built for accessibility workshops. No real images, video, or network
+        calls — placeholders keep the focus on the patterns. Pair it with a
+        screen reader (VoiceOver, NVDA, JAWS, TalkBack, Narrator) and your
+        keyboard.
+      </p>
+    </footer>
+
+    <!-- The router writes here to announce navigations to screen readers. -->
+    <div
+      id="route-announcer"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
